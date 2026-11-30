@@ -11,11 +11,11 @@ import AppIcon from './AppIcon';
 const APP_LABELS = {
   about: 'About', techstack: 'Skills', projects: 'Projects',
   experience: 'Experience', blogs: 'Blogs', education: 'Education', contact: 'Mail',
-  resume: 'Resume', music: 'Music', folderGames: 'Games', game2048: '2048',
+  resume: 'Resume', music: 'Music', recyclebin: 'Recycle Bin', folderGames: 'Games', game2048: '2048',
   snake: 'Snake', tictactoe: 'TicTacToe', breakout: 'Breakout',
 };
 
-const APP_IDS = ['about', 'techstack', 'projects', 'experience', 'blogs', 'education', 'contact', 'resume', 'music', 'folderGames', 'game2048', 'snake', 'tictactoe', 'breakout'];
+const APP_IDS = ['about', 'techstack', 'projects', 'experience', 'blogs', 'education', 'contact', 'resume', 'music', 'recyclebin', 'folderGames', 'game2048', 'snake', 'tictactoe', 'breakout'];
 
 const MenuBar = () => {
   const { activeWindowId, openWindow, closeWindow, minimizeWindow, focusWindow, getOpenWindows, windows } = useWindows();
@@ -272,7 +272,7 @@ const MenuBar = () => {
             </span>
             <button 
               onClick={() => { setDrawerOpen(false); setDrawerHeight(0); }}
-              className="text-[12.5px] text-[#0A84FF] font-semibold"
+              className="px-4 py-2 text-[13px] text-[#0A84FF] font-semibold rounded-lg hover:bg-white/[0.06] transition-colors"
             >
               Done
             </button>
@@ -287,17 +287,17 @@ const MenuBar = () => {
               {/* Socials Connection Block (iOS Connectivity Panel Style) */}
               <div className="bg-white/[0.04] border border-white/[0.05] rounded-[22px] p-3.5 flex flex-col justify-center h-[120px]">
                 <div className="grid grid-cols-2 gap-3 mx-auto">
-                  <a href="mailto:sauravmaheshwari8@gmail.com" className="flex items-center justify-center bg-[#FF9500] rounded-full w-9 h-9 active:scale-90 transition-transform text-white shadow-sm" title="Email">
-                    <EnvelopeSimple size={17} weight="fill" />
+                  <a href="mailto:sauravmaheshwari8@gmail.com" className="flex items-center justify-center bg-[#FF9500] rounded-full w-11 h-11 active:scale-90 transition-transform text-white shadow-sm" title="Email">
+                    <EnvelopeSimple size={18} weight="fill" />
                   </a>
-                  <a href="https://github.com/xauravww" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center bg-[#34C759] rounded-full w-9 h-9 active:scale-90 transition-transform text-white shadow-sm" title="GitHub">
-                    <GithubLogo size={20} weight="fill" />
+                  <a href="https://github.com/xauravww" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center bg-[#34C759] rounded-full w-11 h-11 active:scale-90 transition-transform text-white shadow-sm" title="GitHub">
+                    <GithubLogo size={21} weight="fill" />
                   </a>
-                  <a href="https://linkedin.com/in/itsmesaurav" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center bg-[#0A84FF] rounded-full w-9 h-9 active:scale-90 transition-transform text-white shadow-sm" title="LinkedIn">
-                    <LinkedinLogo size={17} weight="fill" />
+                  <a href="https://linkedin.com/in/itsmesaurav" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center bg-[#0A84FF] rounded-full w-11 h-11 active:scale-90 transition-transform text-white shadow-sm" title="LinkedIn">
+                    <LinkedinLogo size={18} weight="fill" />
                   </a>
-                  <a href="https://x.com/xauravww" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center bg-[#0A84FF] rounded-full w-9 h-9 active:scale-90 transition-transform text-white shadow-sm" title="X (Twitter)">
-                    <XLogo size={17} weight="fill" />
+                  <a href="https://x.com/xauravww" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center bg-[#0A84FF] rounded-full w-11 h-11 active:scale-90 transition-transform text-white shadow-sm" title="X (Twitter)">
+                    <XLogo size={18} weight="fill" />
                   </a>
                 </div>
               </div>
@@ -335,7 +335,7 @@ const MenuBar = () => {
                   onClick={() => setActiveActionSheet('apple')}
                   className="flex items-center gap-3 bg-white/[0.04] border border-white/[0.05] active:bg-white/[0.09] rounded-[16px] p-2.5 text-left w-full transition-all"
                 >
-                  <div className="w-7.5 h-7.5 rounded-lg bg-[#5856D6] flex items-center justify-center text-white shadow-sm shrink-0">                      <Gear size={16} weight="fill" />
+                  <div className="w-7.5 h-7.5 rounded-lg bg-[#0A84FF] flex items-center justify-center text-white shadow-sm shrink-0">                      <Gear size={16} weight="fill" />
                     </div>
                   <div className="min-w-0">
                     <p className="text-[12px] font-bold text-white/90 leading-tight">System</p>

@@ -22,6 +22,7 @@ import ContactApp from './apps/ContactApp';
 import SafariApp from './apps/SafariApp';
 import ResumeApp from './apps/ResumeApp';
 import MusicApp from './apps/MusicApp';
+import RecycleBinApp from './apps/RecycleBinApp';
 import GithubWidget from './GithubWidget';
 import Game2048Widget from './Game2048Widget';
 import SnakeWidget from './SnakeWidget';
@@ -38,7 +39,7 @@ const DESKTOP_ICONS = [
   { id: 'contact', name: 'Contact' },
   { id: 'resume', name: 'Resume' },
   { id: 'music', name: 'Music' },
-  { id: 'folderGames', name: 'Games' },
+  { id: 'recyclebin', name: 'Recycle Bin' },
 ];
 
 /* ── One-time workspace hint (macOS notification style) ──────────────────
@@ -53,13 +54,9 @@ const WorkspaceHint = ({ onSwitch }) => {
     const maybeShow = () => {
       let seen = false;
       try { seen = localStorage.getItem('workspace_hint_seen') === '1'; } catch (e) {}
-      if (!seen) {
-        const t = setTimeout(() => {
-          setShow(true);
-          hideTimer = setTimeout(() => setLeaving(true), 9000); // auto-leave
-        }, 2500);
-        return () => clearTimeout(t);
-      }
+      // Note: the hint is intentionally NOT auto-shown on load — it only appears
+      // when the user requests it from the View menu (avoid first-visit noise).
+      return () => {};
     };
     const dismiss = () => {
       try { localStorage.setItem('workspace_hint_seen', '1'); } catch (e) {}
@@ -131,6 +128,7 @@ const WINDOW_SIZES = {
   safari: { w: 900, h: 620 },
   resume: { w: 750, h: 850 },
   music: { w: 900, h: 650 },
+  recyclebin: { w: 720, h: 500 },
   folderGames: { w: 600, h: 400 },
   game2048: { w: 500, h: 660 },
   snake: { w: 500, h: 600 },
@@ -575,8 +573,7 @@ function DesktopSurface() {
                     <button
                       key={item.id}
                       onMouseDown={(e) => { if (e.button !== 0) return; e.stopPropagation(); handleDragStart(item.id, e); }}
-                      onClick={(e) => { e.stopPropagation(); setSelected(item.id); }}
-                      onDoubleClick={() => { if (!hasMoved) openApp(item.id); }}
+                      onClick={(e) => { e.stopPropagation(); setSelected(item.id); if (!hasMoved) openApp(item.id); }}
                       onContextMenu={(e) => { setSelected(item.id); iconMenu(e, item); }}
                       className={`absolute pointer-events-auto group flex flex-col items-center gap-0.5 w-[76px] cursor-default rounded-md p-1.5 transition-colors select-none ${isDragged ? 'opacity-75 z-50 scale-[1.03]' : ''}`}
                       style={{
@@ -607,6 +604,35 @@ function DesktopSurface() {
               </div>
             </div>
 
+            {/* Desktop identity hero — first-screen statement (name, role, hard fact) */}
+            <div className="absolute inset-0 z-[4] flex items-center justify-center pointer-events-none select-none px-6">
+              <div className="text-center max-w-2xl">
+                <h1 className="font-display text-4xl md:text-6xl lg:text-[68px] font-bold leading-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)]">
+                  Saurav Maheshwari
+                </h1>
+                <p className="mt-4 text-lg md:text-2xl font-medium text-white/95 tracking-wide">
+                  Full-Stack Developer
+                </p>
+                <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">
+                  I ship AI agents, automations, and production-grade web applications.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+                  <button
+                    onClick={() => openApp('projects')}
+                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white bg-[#0A84FF] hover:bg-[#0a78e8] active:scale-[0.97] transition-all duration-100 shadow-[0_4px_16px_rgba(10,132,255,0.4)]"
+                  >
+                    View My Work
+                  </button>
+                  <button
+                    onClick={() => openApp('contact')}
+                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white border border-white/25 bg-white/10 backdrop-blur-md hover:bg-white/20 active:scale-[0.97] transition-all duration-100"
+                  >
+                    Contact
+                  </button>
+                </div>
+              </div>
+            </div>
+
             {/* Workspace 1 */}
             <div className="w-screen h-full relative flex-shrink-0">
               <div className="absolute top-10 right-3 bottom-20 left-10 pointer-events-none">
@@ -620,8 +646,7 @@ function DesktopSurface() {
                     <button
                       key={item.id}
                       onMouseDown={(e) => { if (e.button !== 0) return; e.stopPropagation(); handleDragStart(item.id, e); }}
-                      onClick={(e) => { e.stopPropagation(); setSelected(item.id); }}
-                      onDoubleClick={() => { if (!hasMoved) openApp(item.id); }}
+                      onClick={(e) => { e.stopPropagation(); setSelected(item.id); if (!hasMoved) openApp(item.id); }}
                       onContextMenu={(e) => { setSelected(item.id); iconMenu(e, item); }}
                       className={`absolute pointer-events-auto group flex flex-col items-center gap-0.5 w-[76px] cursor-default rounded-md p-1.5 transition-colors select-none ${isDragged ? 'opacity-75 z-50 scale-[1.03]' : ''}`}
                       style={{
@@ -763,6 +788,9 @@ function DesktopSurface() {
       </Window>
       <Window id="music" title="Music" defaultSize={WINDOW_SIZES.music}>
         <MusicApp />
+      </Window>
+      <Window id="recyclebin" title="Recycle Bin" defaultSize={WINDOW_SIZES.recyclebin}>
+        <RecycleBinApp />
       </Window>
       <Window id="folderGames" title="Games" defaultSize={WINDOW_SIZES.folderGames}>
         <div className="w-full h-full p-6 flex flex-wrap content-start items-start justify-start gap-6">

@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import {
-  GithubLogo, ArrowSquareOut, Funnel, CaretLeft, CaretRight,
+  GithubLogo, ArrowSquareOut, Funnel,
   MagnifyingGlass, XCircle, Check, LockKey,
 } from '@phosphor-icons/react';
 import { useWindows } from '../../../context/windowContext';
@@ -43,8 +43,6 @@ const GitHubIcon = <GithubLogo size={14} weight="fill" />;
 const PrivateIcon = <LockKey size={14} weight="fill" />;
 const ExternalIcon = <ArrowSquareOut size={14} weight="bold" />;
 const FilterIcon = <Funnel size={12} weight="fill" />;
-const ChevronLeft = <CaretLeft size={12} weight="bold" />;
-const ChevronRight = <CaretRight size={12} weight="bold" />;
 
 // macOS-style alert shown when a project's repo is not public — a 404 for visitors,
 // so the card explains it instead of opening a dead link.
@@ -98,8 +96,8 @@ const ProjectCard = ({ project, onOpenUrl }) => {
       </div>
       <div className="p-3.5 flex flex-col gap-2.5 flex-1">
         <div>
-          <h3 className="text-[14px] font-semibold text-white leading-tight truncate">{project.title}</h3>
-          <p className="text-[12px] text-white/50 leading-relaxed mt-1 line-clamp-2">{project.description}</p>
+          <h3 className="text-[15px] font-semibold text-white leading-tight truncate">{project.title}</h3>
+          <p className="text-[13.5px] text-white/60 leading-relaxed mt-1 line-clamp-2">{project.description}</p>
         </div>
 
         {project.techStacks?.length > 0 && (
@@ -107,7 +105,7 @@ const ProjectCard = ({ project, onOpenUrl }) => {
             {project.techStacks.slice(0, 4).map(t => {
               const icon = TECH_MAP[t]?.icon;
               return (
-                <span key={t} className="inline-flex items-center gap-1 px-2 py-[2px] rounded-full text-[10px] font-medium" style={{ background: 'rgba(255,255,255,0.09)', color: 'rgba(255,255,255,0.75)' }}>
+                <span key={t} className="inline-flex items-center gap-1 px-2 py-[2px] rounded-full text-[11px] font-medium" style={{ background: 'rgba(255,255,255,0.09)', color: 'rgba(255,255,255,0.8)' }}>
                   {icon && (
                     <OptimizedImage 
                       src={icon} 
@@ -124,7 +122,7 @@ const ProjectCard = ({ project, onOpenUrl }) => {
               );
             })}
             {project.techStacks.length > 4 && (
-              <span className="px-2 py-[2px] rounded-full text-[10px] font-medium" style={{ background: 'rgba(255,255,255,0.09)', color: 'rgba(255,255,255,0.5)' }}>
+              <span className="px-2 py-[2px] rounded-full text-[11px] font-medium" style={{ background: 'rgba(255,255,255,0.09)', color: 'rgba(255,255,255,0.6)' }}>
                 +{project.techStacks.length - 4}
               </span>
             )}
@@ -142,29 +140,7 @@ const ProjectCard = ({ project, onOpenUrl }) => {
   );
 };
 
-const MacPagination = ({ total, perPage, current, onChange }) => {
-  const pages = Math.ceil(total / perPage);
-  if (pages <= 1) return null;
-  return (
-    <div className="flex items-center justify-center gap-1 mt-4">
-      <button onClick={() => onChange(Math.max(1, current - 1))} disabled={current === 1}
-        className="w-6 h-6 rounded-[5px] flex items-center justify-center text-white/50 hover:bg-white/[0.06] disabled:opacity-20 transition-colors">
-        {ChevronLeft}
-      </button>
-      {Array.from({ length: pages }, (_, i) => i + 1).map(p => (
-        <button key={p} onClick={() => onChange(p)}
-          className={`min-w-[24px] h-6 rounded-[5px] text-[11px] font-medium transition-colors ${
-            p === current ? 'bg-[#0A84FF] text-white' : 'text-white/50 hover:bg-white/[0.06]'}`}>
-          {p}
-        </button>
-      ))}
-      <button onClick={() => onChange(Math.min(pages, current + 1))} disabled={current === pages}
-        className="w-6 h-6 rounded-[5px] flex items-center justify-center text-white/50 hover:bg-white/[0.06] disabled:opacity-20 transition-colors">
-        {ChevronRight}
-      </button>
-    </div>
-  );
-};
+const MacPagination = ({ total, perPage, current, onChange }) => null;
 
 const FilterSheet = ({ isOpen, onClose, availableTechs, activeFilters, onApply }) => {
   const [techs, setTechs] = useState([]);
@@ -255,10 +231,10 @@ const FilterSheet = ({ isOpen, onClose, availableTechs, activeFilters, onApply }
 };
 
 const ProjectsApp = () => {
-  const { openBrowser } = useWindows();
+  const { openBrowser, openWindow } = useWindows();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(6);
   const [filterOpen, setFilterOpen] = useState(false);
   const [activeFilters, setActiveFilters] = useState(() => {
     const initial = typeof window !== 'undefined' ? window.__projectsAppInitialFilter : null;
@@ -277,16 +253,10 @@ const ProjectsApp = () => {
     return '';
   });
   const scrollRef = useRef(null);
-  const perPage = 4;
+  const sentinelRef = useRef(null);
 
   const openUrl = (url, title) => {
     openBrowser({ url, title: title || url, mode: 'web' }, { size: { w: 900, h: 600 } });
-  };
-
-  const changePage = (page) => {
-    setCurrentPage(page);
-    const scrollParent = scrollRef.current?.closest('.custom-scrollbar');
-    if (scrollParent) scrollParent.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -300,7 +270,7 @@ const ProjectsApp = () => {
       } else {
         setSearchTerm('');
       }
-      setCurrentPage(1);
+      setVisibleCount(6);
     };
     window.addEventListener('filter-projects-by-skill', handleFilterEvent);
     return () => window.removeEventListener('filter-projects-by-skill', handleFilterEvent);
@@ -318,7 +288,7 @@ const ProjectsApp = () => {
 
   // Reset page when search term changes
   useEffect(() => {
-    setCurrentPage(1);
+    setVisibleCount(6);
   }, [searchTerm]);
 
   const availableTechs = useMemo(() => {
@@ -351,8 +321,28 @@ const ProjectsApp = () => {
     return true;
   }), [activeFilters, projects, searchTerm]);
 
-  const posts = filtered.slice((currentPage - 1) * perPage, currentPage * perPage);
+  const posts = filtered.slice(0, visibleCount);
+  const showMore = filtered.length > visibleCount;
   const hasActiveFilter = activeFilters.techStacks.length > 0 || activeFilters.difficulty || searchTerm.trim();
+
+  // Reset the visible batch whenever the result set changes (search/filter)
+  useEffect(() => {
+    setVisibleCount(6);
+  }, [filtered]);
+
+  // Infinite scroll: load more when the sentinel enters the scroll window
+  useEffect(() => {
+    if (!showMore || !sentinelRef.current) return;
+    const container = sentinelRef.current.closest('.custom-scrollbar') || null;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some(e => e.isIntersecting)) setVisibleCount(c => c + 4);
+      },
+      { root: container, rootMargin: '140px 0px' }
+    );
+    obs.observe(sentinelRef.current);
+    return () => obs.disconnect();
+  }, [showMore, filtered]);
 
   if (loading) return <Centered><LoadingSpinner text="Loading projects..." /></Centered>;
 
@@ -360,7 +350,7 @@ const ProjectsApp = () => {
     <Page>
       <div ref={scrollRef} />
       <div className="flex items-center gap-3 mb-3 select-none">
-        <span className="text-[11px] text-white/35 shrink-0">{filtered.length} project{filtered.length !== 1 ? 's' : ''}</span>
+        <span className="text-[12.5px] text-white/55 shrink-0">{filtered.length} project{filtered.length !== 1 ? 's' : ''}</span>
         
         {/* iPhone-style Search Bar */}
         <div className="flex-1 relative flex items-center">
@@ -372,7 +362,7 @@ const ProjectsApp = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search projects..."
-            className="w-full bg-white/[0.07] hover:bg-white/[0.1] focus:bg-white/[0.1] text-[11px] text-white placeholder-white/30 rounded-[7px] pl-8 pr-7 py-1.5 outline-none border border-transparent focus:border-white/[0.05] transition-all"
+            className="w-full bg-white/[0.07] hover:bg-white/[0.1] focus:bg-white/[0.1] text-[12.5px] text-white placeholder-white/30 rounded-[7px] pl-8 pr-7 py-2 outline-none border border-transparent focus:border-white/[0.05] transition-all"
           />
           {searchTerm && (
             <button
@@ -385,7 +375,7 @@ const ProjectsApp = () => {
         </div>
 
         <button onClick={() => setFilterOpen(true)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-[7px] text-[11px] font-medium text-white/60 border border-white/[0.1] hover:bg-white/[0.06] transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[7px] text-[12.5px] font-medium text-white/60 border border-white/[0.1] hover:bg-white/[0.06] transition-colors shrink-0"
           style={{ background: 'linear-gradient(180deg, #4a4a4c, #3e3e40)', boxShadow: '0 1px 1px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08)' }}>
           {FilterIcon}
           Filter
@@ -401,11 +391,30 @@ const ProjectsApp = () => {
         )}
       </div>
 
-      <MacPagination total={filtered.length} perPage={perPage} current={currentPage} onChange={changePage} />
+      {showMore && (
+        <div ref={sentinelRef} className="flex items-center justify-center gap-2 py-4 text-[12.5px] text-white/40">
+          <span className="w-3.5 h-3.5 border-2 border-white/25 border-t-[#0A84FF] rounded-full animate-spin" />
+          Loading more...
+        </div>
+      )}
+
+      {/* Footer line: not the end, leads to the archive */}
+      <div className="mt-2 pt-4 pb-2 border-t border-white/[0.08] text-center">
+        <p className="text-[13px] text-white/55">
+          This is not the end. You can still visit my archived projects{" "}
+          <button
+            onClick={() => openWindow('recyclebin')}
+            className="inline underline underline-offset-2 text-[#0A84FF] hover:brightness-125 font-medium cursor-pointer"
+          >
+            from here
+          </button>
+          .
+        </p>
+      </div>
 
       <FilterSheet isOpen={filterOpen} onClose={() => setFilterOpen(false)}
         availableTechs={availableTechs} activeFilters={activeFilters}
-        onApply={f => { setActiveFilters(f); changePage(1); }} />
+        onApply={f => { setActiveFilters(f); }} />
     </Page>
   );
 };

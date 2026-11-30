@@ -70,7 +70,7 @@ export default function AdminProjectsPage() {
         <div className="max-w-7xl mx-auto">
           {/* Header Section */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#4A90E2] via-[#667eea] to-[#764ba2] bg-clip-text text-transparent mb-2">
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#4A90E2] via-[#4A90E2] to-[#357ABD] bg-clip-text text-transparent mb-2">
               Manage Projects
             </h1>
             <p className="text-[#A0A0A0] text-lg">Showcase your development projects</p>
@@ -89,7 +89,7 @@ export default function AdminProjectsPage() {
             </Link>
             <Link
               href="/admin/projects/new"
-              className="bg-gradient-to-r from-[#4A90E2] to-[#667eea] text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg hover:shadow-[#4A90E2]/25 transition-all duration-200 transform hover:scale-105 flex items-center"
+              className="bg-gradient-to-r from-[#4A90E2] to-[#4A90E2] text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg hover:shadow-[#4A90E2]/25 transition-all duration-200 transform hover:scale-105 flex items-center"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -225,7 +225,7 @@ export default function AdminProjectsPage() {
                 <p className="text-[#A0A0A0] mb-6">Add your first project to get started</p>
                 <Link
                   href="/admin/projects/new"
-                  className="bg-gradient-to-r from-[#4A90E2] to-[#667eea] text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg hover:shadow-[#4A90E2]/25 transition-all duration-200 transform hover:scale-105 inline-flex items-center"
+                  className="bg-gradient-to-r from-[#4A90E2] to-[#4A90E2] text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg hover:shadow-[#4A90E2]/25 transition-all duration-200 transform hover:scale-105 inline-flex items-center"
                 >
                   <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />

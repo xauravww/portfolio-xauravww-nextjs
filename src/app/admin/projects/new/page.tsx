@@ -8,7 +8,7 @@ export default function NewProjectPage() {
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#4A90E2] via-[#667eea] to-[#764ba2] bg-clip-text text-transparent mb-2">
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#4A90E2] via-[#4A90E2] to-[#357ABD] bg-clip-text text-transparent mb-2">
               Create New Project
             </h1>
             <p className="text-[#A0A0A0] text-lg">Add a new project to your portfolio</p>

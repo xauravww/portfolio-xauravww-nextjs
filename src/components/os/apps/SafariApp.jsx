@@ -19,9 +19,9 @@ const OpenExt = <ArrowSquareOut size={14} weight="bold" />;
 const HomeIcon = <House size={18} weight="bold" />;
 
 const BOOKMARKS = [
-  { id: 'github', name: 'GitHub', url: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/xauravww', title: 'GitHub — xauravww' },
-  { id: 'linkedin', name: 'LinkedIn', url: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://linkedin.com/in/itsmesaurav', title: 'LinkedIn — Saurav Maheshwari' },
-  { id: 'x', name: 'X', url: process.env.NEXT_PUBLIC_X_URL || 'https://x.com/xauravww', title: 'X — xauravww' },
+  { id: 'github', name: 'GitHub', url: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/xauravww', title: 'GitHub - xauravww' },
+  { id: 'linkedin', name: 'LinkedIn', url: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://linkedin.com/in/itsmesaurav', title: 'LinkedIn - Saurav Maheshwari' },
+  { id: 'x', name: 'X', url: process.env.NEXT_PUBLIC_X_URL || 'https://x.com/xauravww', title: 'X - xauravww' },
 ];
 
 function hostOf(url) {

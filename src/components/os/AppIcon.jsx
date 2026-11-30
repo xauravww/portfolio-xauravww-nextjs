@@ -5,6 +5,7 @@ import {
   User, Code, FolderOpen, Briefcase, NotePencil, GraduationCap,
   EnvelopeSimple, FileText, MusicNotesSimple, Compass, Joystick,
   GithubLogo, LinkedinLogo, XLogo, SquaresFour, Hash, Stack,
+  TrashSimple,
 } from '@phosphor-icons/react';
 
 // Proper macOS Big Sur squircle (superellipse) — measured continuous-corner path on 100x100
@@ -101,6 +102,7 @@ const ICONS = {
   linkedin:    { c1: '#0077B5', c2: '#005582', Glyph: LinkedinLogo },
   x:           { c1: '#222222', c2: '#000000', Glyph: XLogo },
   showwcase:   { c1: '#000000', c2: '#1b1b1b', Glyph: SquaresFour },
+  recyclebin:  { c1: '#8E8E93', c2: '#5A5A5E', Glyph: TrashSimple },
 };
 
 export default AppIcon;

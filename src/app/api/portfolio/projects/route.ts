@@ -3,12 +3,23 @@ import { getProjects, Project } from '@/models/Project';
 import fs from 'fs';
 import path from 'path';
 
-export async function GET() {
+// `?archived=true` returns only archived projects (for the Recycle Bin).
+// Otherwise returns live, non-archived projects (the main showcase).
+export async function GET(req: Request) {
+  const archivedOnly = new URL(req.url).searchParams.get('archived') === 'true';
+
+  const filterProjects = (list: Project[]) =>
+    list.filter((project: Project) => {
+      const isArchived = !!(project as Project & { archived?: boolean }).archived;
+      if (archivedOnly) return isArchived;
+      return project.status === 'live' && !isArchived;
+    });
+
   try {
     const projects: Project[] = await getProjects();
-    const liveProjects = projects.filter((project: Project) => project.status === 'live');
-    if (liveProjects && liveProjects.length > 0) {
-      return NextResponse.json(liveProjects);
+    const filtered = filterProjects(projects);
+    if (filtered.length > 0) {
+      return NextResponse.json(filtered);
     }
   } catch (error) {
     console.error('Error fetching portfolio projects from DB, falling back to local JSON:', error);
@@ -19,8 +30,8 @@ export async function GET() {
     const filePath = path.join(process.cwd(), 'projects-data.json');
     const fileData = fs.readFileSync(filePath, 'utf8');
     const localProjects: Project[] = JSON.parse(fileData);
-    const liveProjects = localProjects.filter((project: Project) => project.status === 'live');
-    return NextResponse.json(liveProjects);
+    const filtered = filterProjects(localProjects);
+    return NextResponse.json(filtered);
   } catch (jsonError) {
     console.error('Failed to load projects from JSON fallback:', jsonError);
     return NextResponse.json(

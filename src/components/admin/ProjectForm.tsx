@@ -239,7 +239,7 @@ export default function ProjectForm({ project, isEdit = false }: ProjectFormProp
         <button
           type="submit"
           disabled={loading}
-          className="bg-gradient-to-r from-[#4A90E2] to-[#667eea] text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg hover:shadow-[#4A90E2]/25 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-gradient-to-r from-[#4A90E2] to-[#4A90E2] text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg hover:shadow-[#4A90E2]/25 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? 'Saving...' : isEdit ? 'Update Project' : 'Create Project'}
         </button>

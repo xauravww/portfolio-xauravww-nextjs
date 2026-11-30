@@ -25,10 +25,10 @@ const AboutApp = () => (
     {/* Bio card */}
     <Card className="mb-4">
       <div className="p-3.5 space-y-2.5">
-        <p className="text-[13px] text-white/75 leading-relaxed">
+        <p className="text-[15px] text-white/80 leading-relaxed">
           I&apos;m a Full-Stack Developer with a strong problem-solving mindset and a focus on automation, web scraping, and AI agents. I work daily with React, Node.js, TypeScript, and modern database designs, building everything from custom social media automations and live data agents to secure legal systems, e-commerce platforms, and international community portals.
         </p>
-        <p className="text-[13px] text-white/75 leading-relaxed">
+        <p className="text-[15px] text-white/80 leading-relaxed">
           I believe in shipping clean, simple, and high-performance code that works smoothly. Beyond development, I write about practical programming on my blog and contribute to open-source tools.
         </p>
       </div>
@@ -41,32 +41,32 @@ const AboutApp = () => (
         <Row
           left={
             <div className="flex flex-col py-0.5">
-              <span className="text-[12.5px] font-semibold text-white/90">🤖 AI Agents & Data Scraping</span>
-              <span className="text-[11px] text-white/35 mt-0.5">Building custom AI agents, LangChain workflows, and live scraping scripts</span>
+              <span className="text-[13.5px] font-semibold text-white/95">🤖 AI Agents & Data Scraping</span>
+              <span className="text-[12px] text-white/55 mt-0.5">Building custom AI agents, LangChain workflows, and live scraping scripts</span>
             </div>
           }
         />
         <Row
           left={
             <div className="flex flex-col py-0.5">
-              <span className="text-[12.5px] font-semibold text-white/90">⚙️ Workflow & Social Automation</span>
-              <span className="text-[11px] text-white/35 mt-0.5">Orchestrating Telegram bots, social media automations, and cron pipelines</span>
+              <span className="text-[13.5px] font-semibold text-white/95">⚙️ Workflow & Social Automation</span>
+              <span className="text-[12px] text-white/55 mt-0.5">Orchestrating Telegram bots, social media automations, and cron pipelines</span>
             </div>
           }
         />
         <Row
           left={
             <div className="flex flex-col py-0.5">
-              <span className="text-[12.5px] font-semibold text-white/90">💼 E-Commerce & Enterprise Tools</span>
-              <span className="text-[11px] text-white/35 mt-0.5">Developing secure legal systems, project managers, and shopping platforms</span>
+              <span className="text-[13.5px] font-semibold text-white/95">💼 E-Commerce & Enterprise Tools</span>
+              <span className="text-[12px] text-white/55 mt-0.5">Developing secure legal systems, project managers, and shopping platforms</span>
             </div>
           }
         />
         <Row
           left={
             <div className="flex flex-col py-0.5">
-              <span className="text-[12.5px] font-semibold text-white/90">🌐 Communities & Visually Rich Sites</span>
-              <span className="text-[11px] text-white/35 mt-0.5">Crafting international portal hubs and responsive, stunning landing pages</span>
+              <span className="text-[13.5px] font-semibold text-white/95">🌐 Communities & Visually Rich Sites</span>
+              <span className="text-[12px] text-white/55 mt-0.5">Crafting international portal hubs and responsive, stunning landing pages</span>
             </div>
           }
         />

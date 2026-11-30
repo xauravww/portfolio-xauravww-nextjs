@@ -2,7 +2,7 @@
   {
     "_id": "68de0001a1b2c3d4e5f60003",
     "title": "Spodify",
-    "description": "A free Spotify alternative for Android, built in React Native. Streams the full YouTube Music catalogue with search, playlists, artist pages and a personal library, and imports your Spotify account so existing playlists and liked songs carry over. Delivers what a subscription normally gates — offline downloads, time-synced lyrics from LRCLIB that self-correct against the real track duration, listening stats, and background playback with lock-screen controls — with all state held in on-device SQLite. Release builds ship through a signed APK pipeline hardened with R8 full mode and Hermes bytecode.",
+    "description": "A free Spotify alternative for Android, built in React Native. Streams the full YouTube Music catalogue with search, playlists, artist pages and a personal library, and imports your Spotify account so existing playlists and liked songs carry over. Delivers what a subscription normally gates: offline downloads, time-synced lyrics from LRCLIB that self-correct against the real track duration, listening stats, and background playback with lock-screen controls, with all state held in on-device SQLite. Release builds ship through a signed APK pipeline hardened with R8 full mode and Hermes bytecode.",
     "techStacks": [
       "React Native",
       "TypeScript",
@@ -29,7 +29,7 @@
   {
     "_id": "68de0001a1b2c3d4e5f60002",
     "title": "OpenCode Wrapper",
-    "description": "OpenAI-compatible LLM API gateway that routes one interface across multiple providers — Groq, Anthropic, Gemini, OpenAI, Cerebras and more. Routes each request to the fastest healthy provider from historical latency and error rates, fails over instantly when a provider errors or times out, and exposes image generation and text-to-speech endpoints alongside chat completions. MongoDB-backed client API keys, admin key issuance, and per-request token, latency and cost analytics.",
+    "description": "OpenAI-compatible LLM API gateway that routes one interface across multiple providers: Groq, Anthropic, Gemini, OpenAI, Cerebras and more. Routes each request to the fastest healthy provider from historical latency and error rates, fails over instantly when a provider errors or times out, and exposes image generation and text-to-speech endpoints alongside chat completions. MongoDB-backed client API keys, admin key issuance, and per-request token, latency and cost analytics.",
     "techStacks": [
       "Node.js",
       "Express",
@@ -167,7 +167,8 @@
     "order": 6,
     "id": "1756401810030",
     "createdAt": "2025-08-28T17:23:30.030Z",
-    "updatedAt": "2025-09-13T16:53:07.493Z"
+    "updatedAt": "2025-09-13T16:53:07.493Z",
+    "archived": true
   },
   {
     "_id": "68b08d9e157c11be3ab35024",
@@ -230,7 +231,8 @@
     "order": 9,
     "id": "1756403032577",
     "createdAt": "2025-08-28T17:43:52.577Z",
-    "updatedAt": "2025-08-28T17:54:13.657Z"
+    "updatedAt": "2025-08-28T17:54:13.657Z",
+    "archived": true
   },
   {
     "_id": "68b092e9b3bd70dc16a6a7ad",
@@ -250,7 +252,8 @@
     "order": 10,
     "id": "1756402409616",
     "createdAt": "2025-08-28T17:33:29.616Z",
-    "updatedAt": "2025-08-28T17:53:30.462Z"
+    "updatedAt": "2025-08-28T17:53:30.462Z",
+    "archived": true
   },
   {
     "_id": "68b0945908a5dfe744a80a90",
@@ -269,7 +272,8 @@
     "order": 11,
     "id": "1756402777771",
     "createdAt": "2025-08-28T17:39:37.771Z",
-    "updatedAt": "2025-08-28T17:53:22.477Z"
+    "updatedAt": "2025-08-28T17:53:22.477Z",
+    "archived": true
   },
   {
     "_id": "68b0949f08a5dfe744a80a91",
@@ -289,7 +293,8 @@
     "order": 12,
     "id": "1756402847576",
     "createdAt": "2025-08-28T17:40:47.576Z",
-    "updatedAt": "2025-08-28T17:53:10.315Z"
+    "updatedAt": "2025-08-28T17:53:10.315Z",
+    "archived": true
   },
   {
     "_id": "68b09395b3bd70dc16a6a7ae",
@@ -308,7 +313,8 @@
     "order": 13,
     "id": "1756402581666",
     "createdAt": "2025-08-28T17:36:21.666Z",
-    "updatedAt": "2025-08-28T17:53:44.620Z"
+    "updatedAt": "2025-08-28T17:53:44.620Z",
+    "archived": true
   },
   {
     "_id": "68b094f608a5dfe744a80a92",
@@ -328,7 +334,8 @@
     "order": 14,
     "id": "1756402934578",
     "createdAt": "2025-08-28T17:42:14.578Z",
-    "updatedAt": "2025-08-28T17:53:56.947Z"
+    "updatedAt": "2025-08-28T17:53:56.947Z",
+    "archived": true
   },
   {
     "_id": "68b09005157c11be3ab35028",
@@ -371,7 +378,8 @@
     "order": 16,
     "id": "1756401303235",
     "createdAt": "2025-08-28T17:15:03.235Z",
-    "updatedAt": "2025-08-28T17:54:22.581Z"
+    "updatedAt": "2025-08-28T17:54:22.581Z",
+    "archived": true
   },
   {
     "_id": "68b08e06157c11be3ab35025",
@@ -393,6 +401,7 @@
     "order": 17,
     "id": "1756401158172",
     "createdAt": "2025-08-28T17:12:38.172Z",
-    "updatedAt": "2025-08-28T17:51:39.428Z"
+    "updatedAt": "2025-08-28T17:51:39.428Z",
+    "archived": true
   }
 ]

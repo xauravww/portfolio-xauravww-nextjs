@@ -16,7 +16,7 @@ const DOCK_SOCIALS = [
 const APP_NAMES = {
   about: 'About', techstack: 'Skills', projects: 'Projects', experience: 'Experience',
   blogs: 'Blogs', education: 'Education', contact: 'Mail', safari: 'Safari',
-  resume: 'Resume', music: 'Music', folderGames: 'Games', game2048: '2048',
+  resume: 'Resume', music: 'Music', recyclebin: 'Recycle Bin', folderGames: 'Games', game2048: '2048',
   snake: 'Snake', tictactoe: 'TicTacToe', breakout: 'Breakout',
 };
 

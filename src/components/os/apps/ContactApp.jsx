@@ -52,7 +52,7 @@ const ContactApp = () => {
 
   return (
     <Page>
-      <p className="text-[12px] text-white/40 mb-4">Get in touch — I&apos;ll get back to you soon.</p>
+      <p className="text-[12px] text-white/40 mb-4">Get in touch. I&apos;ll get back to you soon.</p>
 
       <Card className="mb-4">
         <form onSubmit={handleSubmit} className="p-3.5 space-y-3.5">
