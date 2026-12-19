@@ -1,5 +1,31 @@
 [
   {
+    "_id": "68b08d9e157c11be3ab35024",
+    "title": "Desi Monopoly Bot",
+    "description": "Indian Edition Monopoly built for Telegram (@DesiMonopolyGameBot) — playable both in-chat via looping animated MP4 boards and as a full interactive Telegram Mini App. Features 40 Desi squares, real Web Audio SFX, free neural Indian English TTS synced across all players, live table chat, an automatic AI Banker, 1-tap private room invites, Indian Business land-to-build upgrades (houses, multi-hotels, train & service tiers), and smart AI opponents.",
+    "techStacks": [
+      "Node.js",
+      "grammy",
+      "Express",
+      "Redis",
+      "Web Audio API",
+      "Edge TTS",
+      "Canvas",
+      "FFmpeg"
+    ],
+    "difficulty": "Advanced",
+    "url": {
+      "repo": "https://github.com/xauravww/desimonopolybot",
+      "live": "https://t.me/DesiMonopolyGameBot"
+    },
+    "img": "/assets/projects/desi-monopoly.jpg",
+    "status": "live",
+    "order": 0,
+    "id": "1756401054698",
+    "createdAt": "2025-08-28T17:10:54.698Z",
+    "updatedAt": "2026-12-19T10:08:00.000Z"
+  },
+  {
     "_id": "68de0001a1b2c3d4e5f60005",
     "title": "Playaftr",
     "description": "Full-stack gaming cafe platform with a multi-step slot booking engine, promo codes, and digital boarding-pass PDF generation. Includes an admin operations panel for real-time rig occupancy, walk-in check-ins, games catalog management, and revenue tracking.",
@@ -18,7 +44,7 @@
     },
     "img": "/assets/projects/playaftr.jpg",
     "status": "live",
-    "order": 0,
+    "order": 1,
     "id": "1797675600001",
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-12-19T10:21:40.000Z"
@@ -42,10 +68,79 @@
     },
     "img": "/assets/projects/worth-it.jpg",
     "status": "live",
-    "order": 1,
+    "order": 2,
     "id": "1797675600002",
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-12-19T10:21:40.000Z"
+  },
+  {
+    "_id": "68de0001a1b2c3d4e5f60007",
+    "title": "EasyTasky",
+    "description": "Offline-first Android task, habit, and time-planning app built with React Native, Expo, and SQLite. Features Eisenhower matrix prioritization, multi-count habit streaks with 52-week heatmaps, Pomodoro and stopwatch focus timers with ambient audio, an autonomous voice-enabled AI companion with full app and database control, and a built-in in-app auto-updater.",
+    "techStacks": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Android",
+      "SQLite",
+      "Zustand",
+      "AI Voice"
+    ],
+    "difficulty": "Advanced",
+    "url": {
+      "repo": "https://github.com/xauravww/easytasky",
+      "live": "https://github.com/xauravww/easytasky/releases/latest"
+    },
+    "img": "/assets/projects/easytasky.jpg",
+    "status": "live",
+    "order": 3,
+    "id": "1797676600001",
+    "createdAt": "2026-11-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T10:37:00.000Z"
+  },
+  {
+    "_id": "68b09092157c11be3ab35029",
+    "title": "Rupay Savvy",
+    "description": "Affiliate blogging website enabling non-tech users to manage content by turning Notion into a CMS/CRM. Reduced the content publishing cycle by 35% through real-time sync and workflow automation.",
+    "techStacks": [
+      "Node.js",
+      "React",
+      "Express",
+      "Notion CMS"
+    ],
+    "difficulty": "Intermediate",
+    "url": {
+      "repo": "https://github.com/xauravww/rupaysavvy",
+      "live": "https://rupaysavvy.bysaurav.com"
+    },
+    "img": "https://cdn.jsdelivr.net/gh/sauravtechno/main-d/assets/projects/rupaysavvy.png",
+    "status": "live",
+    "order": 4,
+    "id": "1756401810030",
+    "createdAt": "2025-08-28T17:23:30.030Z",
+    "updatedAt": "2026-12-19T10:21:40.000Z"
+  },
+  {
+    "_id": "68de0001a1b2c3d4e5f60004",
+    "title": "Encrypted Datasafe Notes",
+    "description": "Obsidian plugin that AES-encrypts Markdown, Canvas and Excalidraw files on disk, protecting the whole vault or a single folder. Locks automatically when the window loses focus, supports right-click encrypt/decrypt per file, decrypt-in-search, corruption recovery and password change, with lock state shown in the status bar and file explorer. Published to the Obsidian community plugin registry at v3.0.1.",
+    "techStacks": [
+      "TypeScript",
+      "Obsidian API",
+      "AES",
+      "Node.js"
+    ],
+    "difficulty": "Intermediate",
+    "url": {
+      "repo": "https://github.com/xauravww/obsidian-encrypted-datasafe-notes",
+      "live": "https://obsidian.md/plugins?id=encrypted-datasafe-notes"
+    },
+    "img": "/assets/projects/datasafe-notes.png",
+    "status": "live",
+    "order": 5,
+    "id": "1790899200004",
+    "createdAt": "2026-10-02T00:00:00.000Z",
+    "updatedAt": "2026-10-02T00:00:00.000Z"
   },
   {
     "_id": "68de0001a1b2c3d4e5f60003",
@@ -69,7 +164,7 @@
     "repoPrivate": true,
     "img": "/assets/projects/spodify.jpg",
     "status": "live",
-    "order": 2,
+    "order": 6,
     "id": "1790899200003",
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-10-02T00:00:00.000Z"
@@ -95,10 +190,31 @@
     },
     "img": "/assets/projects/opencode-wrapper.png",
     "status": "live",
-    "order": 3,
+    "order": 7,
     "id": "1790899200002",
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-10-02T00:00:00.000Z"
+  },
+  {
+    "_id": "68b0918a157c11be3ab3502b",
+    "title": "Portfolio Website",
+    "description": "This is my personal portfolio website that is responsive, containing all my projects, blogs, my tech...",
+    "techStacks": [
+      "Next.js",
+      "Tailwind CSS",
+      "MongoDB"
+    ],
+    "difficulty": "Intermediate",
+    "url": {
+      "repo": "https://github.com/xauravww/portfolio-xauravww-nextjs",
+      "live": "https://xauravww.vercel.app"
+    },
+    "img": "/assets/projects/portfolio-site.jpg",
+    "status": "live",
+    "order": 8,
+    "id": "1756402058947",
+    "createdAt": "2025-08-28T17:27:38.947Z",
+    "updatedAt": "2025-08-28T17:52:32.803Z"
   },
   {
     "_id": "nebulaplan_001",
@@ -120,10 +236,30 @@
     },
     "img": "/assets/projects/nebulaplan.png",
     "status": "live",
-    "order": 4,
+    "order": 9,
     "id": "nebulaplan_2025",
     "createdAt": "2025-12-21T03:30:00.000Z",
     "updatedAt": "2025-12-21T03:30:00.000Z"
+  },
+  {
+    "_id": "68c59f20b5b28fe698243f16",
+    "title": "JobQuest AI",
+    "description": "Jobquest AI is your career co-pilot. We use intelligent automation to find your perfect job, optimize your resume, and manage your applications so you can focus on acing the interview.",
+    "techStacks": [
+      "Next.js",
+      "MongoDB"
+    ],
+    "difficulty": "Intermediate",
+    "url": {
+      "repo": "https://github.com/xauravww/jobquest-ai",
+      "live": "https://jobquest-ai.vercel.app"
+    },
+    "img": "/assets/projects/jobquest.png",
+    "status": "live",
+    "order": 10,
+    "id": "1757781792113",
+    "createdAt": "2025-09-13T16:43:12.113Z",
+    "updatedAt": "2025-09-13T16:49:44.587Z"
   },
   {
     "_id": "68de0001a1b2c3d4e5f60001",
@@ -148,121 +284,31 @@
     "repoPrivate": true,
     "img": "/assets/projects/invbasic-placeholder.png",
     "status": "live",
-    "order": 5,
+    "order": 11,
     "id": "1790899200001",
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-10-02T00:00:00.000Z"
   },
   {
-    "_id": "68de0001a1b2c3d4e5f60004",
-    "title": "Encrypted Datasafe Notes",
-    "description": "Obsidian plugin that AES-encrypts Markdown, Canvas and Excalidraw files on disk, protecting the whole vault or a single folder. Locks automatically when the window loses focus, supports right-click encrypt/decrypt per file, decrypt-in-search, corruption recovery and password change, with lock state shown in the status bar and file explorer. Published to the Obsidian community plugin registry at v3.0.1.",
+    "_id": "68b09005157c11be3ab35028",
+    "title": "BRCM Educon",
+    "description": "A college management Android App with features like managing students, attendance, and etc.",
     "techStacks": [
-      "TypeScript",
-      "Obsidian API",
-      "AES",
-      "Node.js"
-    ],
-    "difficulty": "Intermediate",
-    "url": {
-      "repo": "https://github.com/xauravww/obsidian-encrypted-datasafe-notes",
-      "live": "https://obsidian.md/plugins?id=encrypted-datasafe-notes"
-    },
-    "img": "/assets/projects/datasafe-notes.png",
-    "status": "live",
-    "order": 6,
-    "id": "1790899200004",
-    "createdAt": "2026-10-02T00:00:00.000Z",
-    "updatedAt": "2026-10-02T00:00:00.000Z"
-  },
-  {
-    "_id": "68c59f20b5b28fe698243f16",
-    "title": "JobQuest AI",
-    "description": "Jobquest AI is your career co-pilot. We use intelligent automation to find your perfect job, optimize your resume, and manage your applications so you can focus on acing the interview.",
-    "techStacks": [
-      "Next.js",
-      "MongoDB"
-    ],
-    "difficulty": "Intermediate",
-    "url": {
-      "repo": "https://github.com/xauravww/jobquest-ai",
-      "live": "https://jobquest-ai.vercel.app"
-    },
-    "img": "/assets/projects/jobquest.png",
-    "status": "live",
-    "order": 7,
-    "id": "1757781792113",
-    "createdAt": "2025-09-13T16:43:12.113Z",
-    "updatedAt": "2025-09-13T16:49:44.587Z"
-  },
-  {
-    "_id": "68b09092157c11be3ab35029",
-    "title": "Rupay Savvy",
-    "description": "Affiliate blogging website enabling non-tech users to manage content by turning Notion into a CMS/CRM. Reduced the content publishing cycle by 35% through real-time sync and workflow automation.",
-    "techStacks": [
-      "Node.js",
-      "React",
+      "React Native",
       "Express",
-      "Notion CMS"
+      "MongoDB",
+      "Tailwind CSS"
     ],
     "difficulty": "Intermediate",
     "url": {
-      "repo": "https://github.com/xauravww/rupaysavvy",
-      "live": "https://rupaysavvy.bysaurav.com"
+      "repo": "https://github.com/xauravww/brcmeducon-cross-platform"
     },
-    "img": "https://cdn.jsdelivr.net/gh/sauravtechno/main-d/assets/projects/rupaysavvy.png",
-    "status": "live",
-    "order": 8,
-    "id": "1756401810030",
-    "createdAt": "2025-08-28T17:23:30.030Z",
-    "updatedAt": "2026-12-19T10:21:40.000Z"
-  },
-  {
-    "_id": "68b08d9e157c11be3ab35024",
-    "title": "Desi Monopoly Bot",
-    "description": "Indian Edition Monopoly built for Telegram (@DesiMonopolyGameBot) \u2014 playable both in-chat via looping animated MP4 boards and as a full interactive Telegram Mini App. Features 40 Desi squares, real Web Audio SFX, free neural Indian English TTS synced across all players, live table chat, an automatic AI Banker, 1-tap private room invites, Indian Business land-to-build upgrades (houses, multi-hotels, train & service tiers), and smart AI opponents.",
-    "techStacks": [
-      "Node.js",
-      "grammy",
-      "Express",
-      "Redis",
-      "Web Audio API",
-      "Edge TTS",
-      "Canvas",
-      "FFmpeg"
-    ],
-    "difficulty": "Advanced",
-    "url": {
-      "repo": "https://github.com/xauravww/desimonopolybot",
-      "live": "https://t.me/DesiMonopolyGameBot"
-    },
-    "img": "/assets/projects/desi-monopoly.jpg",
-    "status": "live",
-    "order": 9,
-    "id": "1756401054698",
-    "createdAt": "2025-08-28T17:10:54.698Z",
-    "updatedAt": "2026-12-19T10:08:00.000Z"
-  },
-  {
-    "_id": "68b0918a157c11be3ab3502b",
-    "title": "Portfolio Website",
-    "description": "This is my personal portfolio website that is responsive, containing all my projects, blogs, my tech...",
-    "techStacks": [
-      "Next.js",
-      "Tailwind CSS",
-      "MongoDB"
-    ],
-    "difficulty": "Intermediate",
-    "url": {
-      "repo": "https://github.com/xauravww/portfolio-xauravww-nextjs",
-      "live": "https://xauravww.vercel.app"
-    },
-    "img": "/assets/projects/portfolio-site.jpg",
-    "status": "live",
-    "order": 10,
-    "id": "1756402058947",
-    "createdAt": "2025-08-28T17:27:38.947Z",
-    "updatedAt": "2025-08-28T17:52:32.803Z"
+    "img": "https://res.cloudinary.com/drvntsbpo/image/upload/v1722943455/brcmeduconmerge_oeppji.png",
+    "status": "draft",
+    "order": 12,
+    "id": "1756401669185",
+    "createdAt": "2025-08-28T17:21:09.185Z",
+    "updatedAt": "2025-08-28T17:51:48.280Z"
   },
   {
     "_id": "68b0955808a5dfe744a80a93",
@@ -279,7 +325,7 @@
     },
     "img": "/assets/projects/analog-clock.png",
     "status": "live",
-    "order": 11,
+    "order": 13,
     "id": "1756403032577",
     "createdAt": "2025-08-28T17:43:52.577Z",
     "updatedAt": "2025-08-28T17:54:13.657Z",
@@ -300,7 +346,7 @@
     },
     "img": "/assets/projects/midi-piano.png",
     "status": "live",
-    "order": 12,
+    "order": 14,
     "id": "1756402409616",
     "createdAt": "2025-08-28T17:33:29.616Z",
     "updatedAt": "2025-08-28T17:53:30.462Z",
@@ -320,7 +366,7 @@
     },
     "img": "/assets/projects/color-shader.png",
     "status": "live",
-    "order": 13,
+    "order": 15,
     "id": "1756402777771",
     "createdAt": "2025-08-28T17:39:37.771Z",
     "updatedAt": "2025-08-28T17:53:22.477Z",
@@ -341,7 +387,7 @@
     },
     "img": "/assets/projects/grocery-bud.png",
     "status": "live",
-    "order": 14,
+    "order": 16,
     "id": "1756402847576",
     "createdAt": "2025-08-28T17:40:47.576Z",
     "updatedAt": "2025-08-28T17:53:10.315Z",
@@ -361,7 +407,7 @@
     },
     "img": "/assets/projects/form-validation.png",
     "status": "live",
-    "order": 15,
+    "order": 17,
     "id": "1756402581666",
     "createdAt": "2025-08-28T17:36:21.666Z",
     "updatedAt": "2025-08-28T17:53:44.620Z",
@@ -382,32 +428,11 @@
     },
     "img": "https://res.cloudinary.com/drvntsbpo/image/upload/v1704802065/assets/projects/pixtract_bg_xrwjvk.png",
     "status": "draft",
-    "order": 16,
+    "order": 18,
     "id": "1756402934578",
     "createdAt": "2025-08-28T17:42:14.578Z",
     "updatedAt": "2025-08-28T17:53:56.947Z",
     "archived": true
-  },
-  {
-    "_id": "68b09005157c11be3ab35028",
-    "title": "BRCM Educon",
-    "description": "A college management Android App with features like managing students, attendance, and etc.",
-    "techStacks": [
-      "React Native",
-      "Express",
-      "MongoDB",
-      "Tailwind CSS"
-    ],
-    "difficulty": "Intermediate",
-    "url": {
-      "repo": "https://github.com/xauravww/brcmeducon-cross-platform"
-    },
-    "img": "https://res.cloudinary.com/drvntsbpo/image/upload/v1722943455/brcmeduconmerge_oeppji.png",
-    "status": "draft",
-    "order": 17,
-    "id": "1756401669185",
-    "createdAt": "2025-08-28T17:21:09.185Z",
-    "updatedAt": "2025-08-28T17:51:48.280Z"
   },
   {
     "_id": "68b08e97157c11be3ab35026",
@@ -426,7 +451,7 @@
     },
     "img": "https://res.cloudinary.com/drvntsbpo/image/upload/v1724586718/2_jwyuaj.jpg",
     "status": "draft",
-    "order": 18,
+    "order": 19,
     "id": "1756401303235",
     "createdAt": "2025-08-28T17:15:03.235Z",
     "updatedAt": "2025-08-28T17:54:22.581Z",
@@ -449,7 +474,7 @@
     },
     "img": "https://cdn.jsdelivr.net/gh/sauravtechno/main-d/assets/projects/ai-analyzer.webp",
     "status": "draft",
-    "order": 19,
+    "order": 20,
     "id": "1756401158172",
     "createdAt": "2025-08-28T17:12:38.172Z",
     "updatedAt": "2025-08-28T17:51:39.428Z",
