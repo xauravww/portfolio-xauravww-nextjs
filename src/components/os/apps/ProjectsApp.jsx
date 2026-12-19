@@ -77,10 +77,24 @@ const PrivateRepoDialog = ({ projectTitle, onClose }) => {
   );
 };
 
+const LABEL_STYLES = {
+  stable: { dot: '#30D158', text: '#86EFAC', border: 'rgba(48, 209, 88, 0.38)' },
+  beta: { dot: '#FFD60A', text: '#FDE047', border: 'rgba(255, 214, 10, 0.38)' },
+  'in dev': { dot: '#0A84FF', text: '#93C5FD', border: 'rgba(10, 132, 255, 0.42)' },
+  'under development': { dot: '#0A84FF', text: '#93C5FD', border: 'rgba(10, 132, 255, 0.42)' },
+  paused: { dot: '#98989D', text: '#D4D4D8', border: 'rgba(152, 152, 157, 0.35)' },
+};
+
+const getLabelStyle = (label) => {
+  const key = String(label || '').trim().toLowerCase();
+  return LABEL_STYLES[key] || { dot: '#98989D', text: '#E4E4E7', border: 'rgba(255, 255, 255, 0.22)' };
+};
+
 const ProjectCard = ({ project, onOpenUrl }) => {
   const repo = project.url?.repo;
   const live = project.url?.live;
   const [showPrivate, setShowPrivate] = useState(false);
+  const labelStyle = project.label ? getLabelStyle(project.label) : null;
 
   return (
     <>
@@ -93,6 +107,24 @@ const ProjectCard = ({ project, onOpenUrl }) => {
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
         />
+        {project.label && labelStyle && (
+          <span
+            className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-[3px] rounded-full text-[10.5px] font-semibold tracking-wide"
+            style={{
+              background: 'rgba(18, 18, 20, 0.78)',
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              border: `1px solid ${labelStyle.border}`,
+              color: labelStyle.text,
+            }}
+          >
+            <span
+              className="w-[6px] h-[6px] rounded-full shrink-0"
+              style={{ background: labelStyle.dot }}
+            />
+            {project.label}
+          </span>
+        )}
       </div>
       <div className="p-3.5 flex flex-col gap-2.5 flex-1">
         <div>

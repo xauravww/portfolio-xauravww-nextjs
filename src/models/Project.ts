@@ -18,6 +18,8 @@ export interface Project {
   repoPrivate?: boolean;
   img: string;
   status: 'live' | 'draft';
+  /** Optional showcase badge shown on the card (e.g. Stable, Beta, In Dev, Paused). */
+  label?: string;
   order: number;
   createdAt: Date;
   updatedAt: Date;
@@ -36,6 +38,8 @@ export interface ProjectInput {
   repoPrivate?: boolean;
   img: string;
   status: 'live' | 'draft';
+  /** Optional showcase badge shown on the card (e.g. Stable, Beta, In Dev, Paused). */
+  label?: string;
   order: number;
 }
 

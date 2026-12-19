@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { X, Minus, Plus, CaretLeft } from '@phosphor-icons/react';
+import { X, Minus, ArrowsOutSimple, ArrowsInSimple, CaretLeft } from '@phosphor-icons/react';
 import { useWindows } from '../../context/windowContext';
 
 const Window = ({ id, title, children, defaultSize = { w: 700, h: 500 } }) => {
@@ -73,9 +73,9 @@ const Window = ({ id, title, children, defaultSize = { w: 700, h: 500 } }) => {
   const isMax = win.isMaximized;
   const hidden = win.isMinimized;
   const style = isMobile
-    ? { position: 'fixed', left: 0, right: 0, top: 28, bottom: 0, zIndex: win.zIndex }
+    ? { position: 'fixed', left: 0, top: 28, width: '100vw', height: 'calc(100dvh - 28px)', zIndex: win.zIndex }
     : isMax
-      ? { position: 'fixed', left: 0, top: 28, right: 0, bottom: 64, zIndex: win.zIndex }
+      ? { position: 'fixed', left: 0, top: 28, width: '100vw', height: 'calc(100vh - 92px)', zIndex: win.zIndex }
       : { position: 'fixed', left: pos.x, top: pos.y, width: defaultSize.w, height: defaultSize.h, zIndex: win.zIndex };
 
   // Traffic light: colored when active, grey when inactive (macOS behavior)
@@ -92,7 +92,9 @@ const Window = ({ id, title, children, defaultSize = { w: 700, h: 500 } }) => {
           ? (hidden ? 'translateY(100%)' : appeared ? 'translateY(0)' : 'translateY(100%)')
           : (hidden ? 'scale(0.9) translateY(40px)' : appeared ? 'scale(1)' : 'scale(0.96)'),
         transformOrigin: 'center bottom',
-        transition: isDragging ? 'none' : 'opacity 200ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: isDragging
+          ? 'none'
+          : 'opacity 200ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1), left 260ms cubic-bezier(0.16, 1, 0.3, 1), top 260ms cubic-bezier(0.16, 1, 0.3, 1), width 260ms cubic-bezier(0.16, 1, 0.3, 1), height 260ms cubic-bezier(0.16, 1, 0.3, 1)',
       }}
       onMouseDown={() => focusWindow(id)}
     >
@@ -139,18 +141,41 @@ const Window = ({ id, title, children, defaultSize = { w: 700, h: 500 } }) => {
             </div>
           ) : (
             <>
-              <div className="flex items-center gap-[8px] z-10 group/lights">
-                <button onClick={(e) => { e.stopPropagation(); closeWindow(id); }}
-                  className={`${lightBase} ${dim ? 'bg-[#4d4d4f]' : 'bg-[#FF5F57]'}`}>
-                  <X size={8} weight="bold" className="opacity-0 group-hover/lights:opacity-100 text-black/55" />
+              <div
+                className="flex items-center gap-[8px] z-10 group/lights"
+                onMouseDown={(e) => e.stopPropagation()}
+                onDoubleClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  title="Close"
+                  aria-label="Close window"
+                  onClick={(e) => { e.stopPropagation(); closeWindow(id); }}
+                  className={`${lightBase} ${dim ? 'bg-[#4d4d4f]' : 'bg-[#FF5F57]'} cursor-pointer`}
+                >
+                  <X size={8} weight="bold" className="opacity-0 group-hover/lights:opacity-100 text-black/60" />
                 </button>
-                <button onClick={(e) => { e.stopPropagation(); minimizeWindow(id); }}
-                  className={`${lightBase} ${dim ? 'bg-[#4d4d4f]' : 'bg-[#FEBC2E]'}`}>
-                  <Minus size={8} weight="bold" className="opacity-0 group-hover/lights:opacity-100 text-black/55" />
+                <button
+                  type="button"
+                  title="Minimize"
+                  aria-label="Minimize window"
+                  onClick={(e) => { e.stopPropagation(); minimizeWindow(id); }}
+                  className={`${lightBase} ${dim ? 'bg-[#4d4d4f]' : 'bg-[#FEBC2E]'} cursor-pointer`}
+                >
+                  <Minus size={8} weight="bold" className="opacity-0 group-hover/lights:opacity-100 text-black/60" />
                 </button>
-                <button onClick={handleMaxToggle}
-                  className={`${lightBase} ${dim ? 'bg-[#4d4d4f]' : 'bg-[#28C840]'}`}>
-                  <Plus size={8} weight="bold" className="opacity-0 group-hover/lights:opacity-100 text-black/55" />
+                <button
+                  type="button"
+                  title={isMax ? 'Restore' : 'Maximize'}
+                  aria-label={isMax ? 'Restore window' : 'Maximize window'}
+                  onClick={handleMaxToggle}
+                  className={`${lightBase} ${dim ? 'bg-[#4d4d4f]' : 'bg-[#28C840]'} cursor-pointer`}
+                >
+                  {isMax ? (
+                    <ArrowsInSimple size={7} weight="bold" className="opacity-0 group-hover/lights:opacity-100 text-black/60" />
+                  ) : (
+                    <ArrowsOutSimple size={7} weight="bold" className="opacity-0 group-hover/lights:opacity-100 text-black/60" />
+                  )}
                 </button>
               </div>
               <span className="text-[13px] text-white/55 font-semibold absolute left-1/2 -translate-x-1/2 pointer-events-none tracking-tight">{title}</span>
