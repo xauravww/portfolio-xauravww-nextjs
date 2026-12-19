@@ -1,5 +1,53 @@
 [
   {
+    "_id": "68de0001a1b2c3d4e5f60005",
+    "title": "Playaftr",
+    "description": "Full-stack gaming cafe platform with a multi-step slot booking engine, promo codes, and digital boarding-pass PDF generation. Includes an admin operations panel for real-time rig occupancy, walk-in check-ins, games catalog management, and revenue tracking.",
+    "techStacks": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "SQLite",
+      "Tailwind CSS",
+      "Nodemailer"
+    ],
+    "difficulty": "Advanced",
+    "url": {
+      "repo": "https://github.com/xauravww/playaftr",
+      "live": "https://playaftr.bysaurav.com"
+    },
+    "img": "/assets/projects/playaftr.jpg",
+    "status": "live",
+    "order": 0,
+    "id": "1797675600001",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-12-19T10:21:40.000Z"
+  },
+  {
+    "_id": "68de0001a1b2c3d4e5f60006",
+    "title": "Worth-It",
+    "description": "Salary/CTC benchmark and live tech jobs platform syncing 97,000+ open roles from direct ATS APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Rippling, Workday). Combines self-hosted SearXNG web search with an LLM pipeline to evaluate compensation fairness and match users with live openings.",
+    "techStacks": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "SearXNG",
+      "AI"
+    ],
+    "difficulty": "Advanced",
+    "url": {
+      "repo": "https://github.com/xauravww/worth-it",
+      "live": "https://worth-it.bysaurav.com"
+    },
+    "img": "/assets/projects/worth-it.jpg",
+    "status": "live",
+    "order": 1,
+    "id": "1797675600002",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-12-19T10:21:40.000Z"
+  },
+  {
     "_id": "68de0001a1b2c3d4e5f60003",
     "title": "Spodify",
     "description": "A free Spotify alternative for Android, built in React Native. Streams the full YouTube Music catalogue with search, playlists, artist pages and a personal library, and imports your Spotify account so existing playlists and liked songs carry over. Delivers what a subscription normally gates: offline downloads, time-synced lyrics from LRCLIB that self-correct against the real track duration, listening stats, and background playback with lock-screen controls, with all state held in on-device SQLite. Release builds ship through a signed APK pipeline hardened with R8 full mode and Hermes bytecode.",
@@ -21,7 +69,7 @@
     "repoPrivate": true,
     "img": "/assets/projects/spodify.jpg",
     "status": "live",
-    "order": 0,
+    "order": 2,
     "id": "1790899200003",
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-10-02T00:00:00.000Z"
@@ -47,7 +95,7 @@
     },
     "img": "/assets/projects/opencode-wrapper.png",
     "status": "live",
-    "order": 1,
+    "order": 3,
     "id": "1790899200002",
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-10-02T00:00:00.000Z"
@@ -72,7 +120,7 @@
     },
     "img": "/assets/projects/nebulaplan.png",
     "status": "live",
-    "order": 2,
+    "order": 4,
     "id": "nebulaplan_2025",
     "createdAt": "2025-12-21T03:30:00.000Z",
     "updatedAt": "2025-12-21T03:30:00.000Z"
@@ -100,7 +148,7 @@
     "repoPrivate": true,
     "img": "/assets/projects/invbasic-placeholder.png",
     "status": "live",
-    "order": 3,
+    "order": 5,
     "id": "1790899200001",
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-10-02T00:00:00.000Z"
@@ -122,7 +170,7 @@
     },
     "img": "/assets/projects/datasafe-notes.png",
     "status": "live",
-    "order": 4,
+    "order": 6,
     "id": "1790899200004",
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-10-02T00:00:00.000Z"
@@ -142,7 +190,7 @@
     },
     "img": "/assets/projects/jobquest.png",
     "status": "live",
-    "order": 5,
+    "order": 7,
     "id": "1757781792113",
     "createdAt": "2025-09-13T16:43:12.113Z",
     "updatedAt": "2025-09-13T16:49:44.587Z"
@@ -150,47 +198,50 @@
   {
     "_id": "68b09092157c11be3ab35029",
     "title": "Rupay Savvy",
-    "description": "This project is a user-friendly affiliate blogging website built with ReactJS, utilizing Notion as a...",
+    "description": "Affiliate blogging website enabling non-tech users to manage content by turning Notion into a CMS/CRM. Reduced the content publishing cycle by 35% through real-time sync and workflow automation.",
     "techStacks": [
+      "Node.js",
       "React",
-      "Notion",
       "Express",
-      "Node.js"
+      "Notion CMS"
     ],
     "difficulty": "Intermediate",
     "url": {
-      "repo": "https://github.com/xauravww/affiliate-blogging",
-      "live": "https://affiliate-blogging-website.onrender.com"
+      "repo": "https://github.com/xauravww/rupaysavvy",
+      "live": "https://rupaysavvy.bysaurav.com"
     },
     "img": "https://cdn.jsdelivr.net/gh/sauravtechno/main-d/assets/projects/rupaysavvy.png",
     "status": "live",
-    "order": 6,
+    "order": 8,
     "id": "1756401810030",
     "createdAt": "2025-08-28T17:23:30.030Z",
-    "updatedAt": "2025-09-13T16:53:07.493Z",
-    "archived": true
+    "updatedAt": "2026-12-19T10:21:40.000Z"
   },
   {
     "_id": "68b08d9e157c11be3ab35024",
-    "title": "FunWala Telegram Bot",
-    "description": "Insta DM automation, yt downloader, GIFs generator,text and images Gen AI , inline queries and many m...",
+    "title": "Desi Monopoly Bot",
+    "description": "Indian Edition Monopoly built for Telegram (@DesiMonopolyGameBot) \u2014 playable both in-chat via looping animated MP4 boards and as a full interactive Telegram Mini App. Features 40 Desi squares, real Web Audio SFX, free neural Indian English TTS synced across all players, live table chat, an automatic AI Banker, 1-tap private room invites, Indian Business land-to-build upgrades (houses, multi-hotels, train & service tiers), and smart AI opponents.",
     "techStacks": [
-      "Gram.js",
+      "Node.js",
+      "grammy",
       "Express",
       "Redis",
-      "Node.js"
+      "Web Audio API",
+      "Edge TTS",
+      "Canvas",
+      "FFmpeg"
     ],
-    "difficulty": "Intermediate",
+    "difficulty": "Advanced",
     "url": {
-      "repo": "https://github.com/xauravww/xauravww-tg-userbot",
-      "live": "https://telegram.dog/funwalabot"
+      "repo": "https://github.com/xauravww/desimonopolybot",
+      "live": "https://t.me/DesiMonopolyGameBot"
     },
-    "img": "https://cdn.jsdelivr.net/gh/sauravtechno/main-d@main/assets/test/gen.webp",
+    "img": "/assets/projects/desi-monopoly.jpg",
     "status": "live",
-    "order": 7,
+    "order": 9,
     "id": "1756401054698",
     "createdAt": "2025-08-28T17:10:54.698Z",
-    "updatedAt": "2025-10-19T10:34:27.024Z"
+    "updatedAt": "2026-12-19T10:08:00.000Z"
   },
   {
     "_id": "68b0918a157c11be3ab3502b",
@@ -208,7 +259,7 @@
     },
     "img": "/assets/projects/portfolio-site.jpg",
     "status": "live",
-    "order": 8,
+    "order": 10,
     "id": "1756402058947",
     "createdAt": "2025-08-28T17:27:38.947Z",
     "updatedAt": "2025-08-28T17:52:32.803Z"
@@ -228,7 +279,7 @@
     },
     "img": "/assets/projects/analog-clock.png",
     "status": "live",
-    "order": 9,
+    "order": 11,
     "id": "1756403032577",
     "createdAt": "2025-08-28T17:43:52.577Z",
     "updatedAt": "2025-08-28T17:54:13.657Z",
@@ -249,7 +300,7 @@
     },
     "img": "/assets/projects/midi-piano.png",
     "status": "live",
-    "order": 10,
+    "order": 12,
     "id": "1756402409616",
     "createdAt": "2025-08-28T17:33:29.616Z",
     "updatedAt": "2025-08-28T17:53:30.462Z",
@@ -269,7 +320,7 @@
     },
     "img": "/assets/projects/color-shader.png",
     "status": "live",
-    "order": 11,
+    "order": 13,
     "id": "1756402777771",
     "createdAt": "2025-08-28T17:39:37.771Z",
     "updatedAt": "2025-08-28T17:53:22.477Z",
@@ -290,7 +341,7 @@
     },
     "img": "/assets/projects/grocery-bud.png",
     "status": "live",
-    "order": 12,
+    "order": 14,
     "id": "1756402847576",
     "createdAt": "2025-08-28T17:40:47.576Z",
     "updatedAt": "2025-08-28T17:53:10.315Z",
@@ -310,7 +361,7 @@
     },
     "img": "/assets/projects/form-validation.png",
     "status": "live",
-    "order": 13,
+    "order": 15,
     "id": "1756402581666",
     "createdAt": "2025-08-28T17:36:21.666Z",
     "updatedAt": "2025-08-28T17:53:44.620Z",
@@ -331,7 +382,7 @@
     },
     "img": "https://res.cloudinary.com/drvntsbpo/image/upload/v1704802065/assets/projects/pixtract_bg_xrwjvk.png",
     "status": "draft",
-    "order": 14,
+    "order": 16,
     "id": "1756402934578",
     "createdAt": "2025-08-28T17:42:14.578Z",
     "updatedAt": "2025-08-28T17:53:56.947Z",
@@ -353,7 +404,7 @@
     },
     "img": "https://res.cloudinary.com/drvntsbpo/image/upload/v1722943455/brcmeduconmerge_oeppji.png",
     "status": "draft",
-    "order": 15,
+    "order": 17,
     "id": "1756401669185",
     "createdAt": "2025-08-28T17:21:09.185Z",
     "updatedAt": "2025-08-28T17:51:48.280Z"
@@ -375,7 +426,7 @@
     },
     "img": "https://res.cloudinary.com/drvntsbpo/image/upload/v1724586718/2_jwyuaj.jpg",
     "status": "draft",
-    "order": 16,
+    "order": 18,
     "id": "1756401303235",
     "createdAt": "2025-08-28T17:15:03.235Z",
     "updatedAt": "2025-08-28T17:54:22.581Z",
@@ -398,7 +449,7 @@
     },
     "img": "https://cdn.jsdelivr.net/gh/sauravtechno/main-d/assets/projects/ai-analyzer.webp",
     "status": "draft",
-    "order": 17,
+    "order": 19,
     "id": "1756401158172",
     "createdAt": "2025-08-28T17:12:38.172Z",
     "updatedAt": "2025-08-28T17:51:39.428Z",
