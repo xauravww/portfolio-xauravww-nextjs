@@ -2,7 +2,7 @@
   {
     "_id": "68b08d9e157c11be3ab35024",
     "title": "Desi Monopoly Bot",
-    "description": "Indian Edition Monopoly built for Telegram (@DesiMonopolyGameBot) — playable both in-chat via looping animated MP4 boards and as a full interactive Telegram Mini App. Features 40 Desi squares, real Web Audio SFX, free neural Indian English TTS synced across all players, live table chat, an automatic AI Banker, 1-tap private room invites, Indian Business land-to-build upgrades (houses, multi-hotels, train & service tiers), and smart AI opponents.",
+    "description": "Indian Edition Monopoly for Telegram (@DesiMonopolyGameBot). Play directly in chat with animated MP4 board updates or open the interactive Mini App. Includes 40 Desi squares, sound effects, Indian English voice announcements synced across players, live table chat, an AI Banker, private room invites, Indian Business land-to-build rules, and AI opponents.",
     "techStacks": [
       "Node.js",
       "grammy",
@@ -76,7 +76,7 @@
   {
     "_id": "68de0001a1b2c3d4e5f60007",
     "title": "EasyTasky",
-    "description": "Offline-first Android task, habit, and time-planning app built with React Native, Expo, and SQLite. Features Eisenhower matrix prioritization, multi-count habit streaks with 52-week heatmaps, Pomodoro and stopwatch focus timers with ambient audio, an autonomous voice-enabled AI companion with full app and database control, and a built-in in-app auto-updater.",
+    "description": "Offline-first Android task, habit, and focus timer app built with React Native, Expo, and SQLite. Includes Eisenhower matrix sorting, habit streaks with 52-week heatmaps, Pomodoro and stopwatch timers, an AI voice assistant for managing tasks, and an in-app updater.",
     "techStacks": [
       "React Native",
       "Expo",
