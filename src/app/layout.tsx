@@ -1,5 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display, Source_Sans_3 } from "next/font/google";
+import {
+  CONTACT_EMAIL,
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_SHORT_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+  SOCIAL_LINKS,
+  absoluteUrl,
+} from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,33 +36,92 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Saurav Maheshwari - Full-Stack Developer",
-  description:
-    "Portfolio of Saurav Maheshwari, a full-stack developer building AI agents, automations, and production-grade web applications with React, Node.js, TypeScript, and MongoDB.",
-  keywords: [
-    "Saurav Maheshwari",
-    "Full-Stack Developer",
-    "AI agents",
-    "automation",
-    "React",
-    "Node.js",
-    "TypeScript",
-    "MongoDB",
-  ],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Saurav Maheshwari - Full-Stack Developer",
-    description: "Full-stack developer building AI agents, automations, and production-grade web apps.",
-    type: "website",
+    title: SITE_TITLE,
+    description: SITE_SHORT_DESCRIPTION,
     url: "/",
-    siteName: "Saurav Maheshwari",
-    images: [{ url: "/images/author.jpeg" }],
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saurav Maheshwari - Full-Stack Developer",
-    description: "Full-stack developer building AI agents, automations, and production-grade web apps.",
-    images: ["/images/author.jpeg"],
+    title: SITE_TITLE,
+    description: SITE_SHORT_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: absoluteUrl("/images/author.jpeg"),
+      jobTitle: "Full-Stack Developer",
+      description: SITE_DESCRIPTION,
+      email: `mailto:${CONTACT_EMAIL}`,
+      sameAs: SOCIAL_LINKS.map((link) => link.href),
+      knowsAbout: [
+        "Full-Stack Development",
+        "AI Agents",
+        "Workflow Automation",
+        "React",
+        "Next.js",
+        "Node.js",
+        "TypeScript",
+        "MongoDB",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profile`,
+      url: SITE_URL,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#person` },
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -64,6 +134,12 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${playfair.variable} ${sourceSans.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
       </body>
     </html>

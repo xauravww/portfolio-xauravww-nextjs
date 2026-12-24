@@ -1,5 +1,6 @@
 'use client';
 import { useState, useCallback, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import {
   ArrowRight, Info, Copy, ArrowClockwise, SquaresFour, X,
   GithubLogo, Image as ImageIcon, HandPointing,
@@ -29,17 +30,21 @@ import SnakeWidget from './SnakeWidget';
 import TicTacToeWidget from './TicTacToeWidget';
 import BreakoutWidget from './BreakoutWidget';
 
+const RESUME_URL = 'https://drive.google.com/file/d/19FPLiivP00hA9Fr7fz1Huf2RxkSNpVG0/view';
+
+// Every desktop icon doubles as a real link to a crawlable, server-rendered page.
+// With JavaScript enabled the click is intercepted to open the in-app window.
 const DESKTOP_ICONS = [
-  { id: 'about', name: 'About Me' },
-  { id: 'techstack', name: 'Skills' },
-  { id: 'projects', name: 'Projects' },
-  { id: 'experience', name: 'Experience' },
-  { id: 'blogs', name: 'Blogs' },
-  { id: 'education', name: 'Education' },
-  { id: 'contact', name: 'Contact' },
-  { id: 'resume', name: 'Resume' },
-  { id: 'music', name: 'Music' },
-  { id: 'recyclebin', name: 'Recycle Bin' },
+  { id: 'about', name: 'About Me', href: '/about' },
+  { id: 'techstack', name: 'Skills', href: '/about#skills' },
+  { id: 'projects', name: 'Projects', href: '/projects' },
+  { id: 'experience', name: 'Experience', href: '/experience' },
+  { id: 'blogs', name: 'Blogs', href: '/blogs' },
+  { id: 'education', name: 'Education', href: '/experience#education' },
+  { id: 'contact', name: 'Contact', href: '/about#contact' },
+  { id: 'resume', name: 'Resume', href: RESUME_URL, external: true },
+  { id: 'music', name: 'Music', href: '/about#beyond-code' },
+  { id: 'recyclebin', name: 'Recycle Bin', href: '/projects#archive' },
 ];
 
 /* ── One-time workspace hint (macOS notification style) ──────────────────
@@ -560,6 +565,54 @@ function DesktopSurface() {
             className={`absolute inset-0 flex pointer-events-none ${swipeX === null ? 'transition-transform duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]' : ''}`}
             style={{ transform: `translateX(calc(-${desktopWorkspace * 100}vw + ${swipeX ?? 0}px))` }}
           >
+            {/* Desktop identity hero — first-screen statement (name, role, hard fact).
+                Kept before the workspace widgets in DOM order so the H1 precedes
+                the GitHub Activity H2 for crawlers and screen readers. */}
+            <div className="absolute inset-0 z-[4] flex items-center justify-center pointer-events-none select-none px-6">
+              <div className="text-center max-w-2xl">
+                <Image
+                  src="/images/author.jpeg"
+                  alt="Saurav Maheshwari"
+                  width={76}
+                  height={76}
+                  priority
+                  sizes="76px"
+                  className="mx-auto mb-5 h-[76px] w-[76px] rounded-full border border-white/25 object-cover shadow-[0_12px_35px_rgba(0,0,0,0.45)] ring-2 ring-[#0A84FF]/40"
+                />
+                <h1 className="font-display text-4xl md:text-6xl lg:text-[68px] font-bold leading-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)]">
+                  Saurav Maheshwari
+                </h1>
+                <p className="mt-4 text-lg md:text-2xl font-medium text-white/95 tracking-wide">
+                  Full-Stack Developer
+                </p>
+                <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">
+                  I ship AI agents, automations, and production-grade web applications.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+                  <a
+                    href="/projects"
+                    onClick={(e) => { e.preventDefault(); openApp('projects'); }}
+                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white bg-[#0A84FF] hover:bg-[#0a78e8] active:scale-[0.97] transition-all duration-100 shadow-[0_4px_16px_rgba(10,132,255,0.4)]"
+                  >
+                    View My Work
+                  </a>
+                  <a
+                    href="/about#contact"
+                    onClick={(e) => { e.preventDefault(); openApp('contact'); }}
+                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white border border-white/25 bg-white/10 backdrop-blur-md hover:bg-white/20 active:scale-[0.97] transition-all duration-100"
+                  >
+                    Contact
+                  </a>
+                </div>
+                <a
+                  href="/about"
+                  className="pointer-events-auto mt-5 inline-flex text-xs font-medium text-white/65 underline-offset-4 transition-colors hover:text-white hover:underline"
+                >
+                  Prefer reading? Browse the standard portfolio →
+                </a>
+              </div>
+            </div>
+
             {/* Workspace 0 */}
             <div className="w-screen h-full relative flex-shrink-0">
               <div className="absolute top-10 right-3 bottom-20 left-10 pointer-events-none">
@@ -570,10 +623,15 @@ function DesktopSurface() {
                   const initialRow = idx % 6;
 
                   return (
-                    <button
+                    <a
                       key={item.id}
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                      draggable={false}
+                      onDragStart={(e) => e.preventDefault()}
                       onMouseDown={(e) => { if (e.button !== 0) return; e.stopPropagation(); handleDragStart(item.id, e); }}
-                      onClick={(e) => { e.stopPropagation(); setSelected(item.id); if (!hasMoved) openApp(item.id); }}
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSelected(item.id); if (!hasMoved) openApp(item.id); }}
                       onContextMenu={(e) => { setSelected(item.id); iconMenu(e, item); }}
                       className={`absolute pointer-events-auto group flex flex-col items-center gap-0.5 w-[76px] cursor-default rounded-md p-1.5 transition-colors select-none ${isDragged ? 'opacity-75 z-50 scale-[1.03]' : ''}`}
                       style={{
@@ -585,7 +643,7 @@ function DesktopSurface() {
                     >
                       <AppIcon appId={item.id} className="w-[48px] h-[48px] pointer-events-none" />
                       <span className={`desktop-label text-[11px] font-medium text-center leading-tight px-1 rounded select-none ${selected === item.id ? 'bg-[#0A84FF] text-white' : 'text-white'}`}>{item.name}</span>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -604,35 +662,6 @@ function DesktopSurface() {
               </div>
             </div>
 
-            {/* Desktop identity hero — first-screen statement (name, role, hard fact) */}
-            <div className="absolute inset-0 z-[4] flex items-center justify-center pointer-events-none select-none px-6">
-              <div className="text-center max-w-2xl">
-                <h1 className="font-display text-4xl md:text-6xl lg:text-[68px] font-bold leading-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)]">
-                  Saurav Maheshwari
-                </h1>
-                <p className="mt-4 text-lg md:text-2xl font-medium text-white/95 tracking-wide">
-                  Full-Stack Developer
-                </p>
-                <p className="mt-3 text-sm md:text-base text-white/75 leading-relaxed">
-                  I ship AI agents, automations, and production-grade web applications.
-                </p>
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
-                  <button
-                    onClick={() => openApp('projects')}
-                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white bg-[#0A84FF] hover:bg-[#0a78e8] active:scale-[0.97] transition-all duration-100 shadow-[0_4px_16px_rgba(10,132,255,0.4)]"
-                  >
-                    View My Work
-                  </button>
-                  <button
-                    onClick={() => openApp('contact')}
-                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white border border-white/25 bg-white/10 backdrop-blur-md hover:bg-white/20 active:scale-[0.97] transition-all duration-100"
-                  >
-                    Contact
-                  </button>
-                </div>
-              </div>
-            </div>
-
             {/* Workspace 1 */}
             <div className="w-screen h-full relative flex-shrink-0">
               <div className="absolute top-10 right-3 bottom-20 left-10 pointer-events-none">
@@ -643,10 +672,15 @@ function DesktopSurface() {
                   const initialRow = idx % 6;
 
                   return (
-                    <button
+                    <a
                       key={item.id}
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                      draggable={false}
+                      onDragStart={(e) => e.preventDefault()}
                       onMouseDown={(e) => { if (e.button !== 0) return; e.stopPropagation(); handleDragStart(item.id, e); }}
-                      onClick={(e) => { e.stopPropagation(); setSelected(item.id); if (!hasMoved) openApp(item.id); }}
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSelected(item.id); if (!hasMoved) openApp(item.id); }}
                       onContextMenu={(e) => { setSelected(item.id); iconMenu(e, item); }}
                       className={`absolute pointer-events-auto group flex flex-col items-center gap-0.5 w-[76px] cursor-default rounded-md p-1.5 transition-colors select-none ${isDragged ? 'opacity-75 z-50 scale-[1.03]' : ''}`}
                       style={{
@@ -658,7 +692,7 @@ function DesktopSurface() {
                     >
                       <AppIcon appId={item.id} className="w-[48px] h-[48px] pointer-events-none" />
                       <span className={`desktop-label text-[11px] font-medium text-center leading-tight px-1 rounded select-none ${selected === item.id ? 'bg-[#0A84FF] text-white' : 'text-white'}`}>{item.name}</span>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -683,8 +717,20 @@ function DesktopSurface() {
                 <div className="w-full max-w-[320px] bg-white/[0.08] border border-white/10 backdrop-blur-md rounded-[22px] p-5 mb-4 flex flex-col items-start gap-0.5 shadow-lg">
                   <span className="text-[#0A84FF] text-[10px] font-bold tracking-widest uppercase">{widgetDate.split(',')[0]}</span>
                   <span className="text-white text-3xl font-semibold tracking-tight">{widgetTime.replace(/\s[A-Z]+$/, '')}</span>
-                  <span className="text-white/60 text-[12px] font-medium mt-1">Saurav Maheshwari</span>
-                  <span className="text-white/35 text-[10px]">Full-Stack Developer</span>
+                  <div className="mt-1 flex items-center gap-2.5">
+                    <Image
+                      src="/images/author.jpeg"
+                      alt="Saurav Maheshwari"
+                      width={36}
+                      height={36}
+                      sizes="36px"
+                      className="h-9 w-9 rounded-full border border-white/20 object-cover"
+                    />
+                    <div className="flex flex-col">
+                      <h1 className="text-white/85 text-[15px] font-semibold tracking-tight">Saurav Maheshwari</h1>
+                      <p className="text-white/50 text-[11px] font-medium">Full-Stack Developer</p>
+                    </div>
+                  </div>
                 </div>
 
                 <GithubWidget username="xauravww" className="w-full max-w-[320px] mb-6" />
@@ -698,10 +744,15 @@ function DesktopSurface() {
                     const initialRow = 0; // all on first row
 
                     return (
-                      <button
+                      <a
                         key={item.id}
+                        href={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                        draggable={false}
+                        onDragStart={(e) => e.preventDefault()}
                         onTouchStart={(e) => { e.stopPropagation(); handleDragStart(item.id, e); }}
-                        onClick={() => { if (!hasMoved) openApp(item.id); }}
+                        onClick={(e) => { e.preventDefault(); if (!hasMoved) openApp(item.id); }}
                         className={`absolute flex flex-col items-center gap-1 w-[72px] focus:outline-none select-none`}
                         style={{
                           left: `${initialCol * 80}px`,
@@ -712,7 +763,7 @@ function DesktopSurface() {
                           <AppIcon appId={item.id} className="w-full h-full" />
                         </div>
                         <span className="text-white text-[11px] font-medium leading-tight text-center truncate w-full px-0.5 select-none">{item.name}</span>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>
@@ -728,10 +779,15 @@ function DesktopSurface() {
                     const initialRow = Math.floor(idx / 4);
 
                     return (
-                      <button
+                      <a
                         key={item.id}
+                        href={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                        draggable={false}
+                        onDragStart={(e) => e.preventDefault()}
                         onTouchStart={(e) => { e.stopPropagation(); handleDragStart(item.id, e); }}
-                        onClick={() => { if (!hasMoved) openApp(item.id); }}
+                        onClick={(e) => { e.preventDefault(); if (!hasMoved) openApp(item.id); }}
                         className={`absolute flex flex-col items-center gap-1 w-[72px] focus:outline-none select-none`}
                         style={{
                           left: `${initialCol * 80}px`,
@@ -742,7 +798,7 @@ function DesktopSurface() {
                           <AppIcon appId={item.id} className="w-full h-full" />
                         </div>
                         <span className="text-white text-[11px] font-medium leading-tight text-center truncate w-full px-0.5 select-none">{item.name}</span>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>
