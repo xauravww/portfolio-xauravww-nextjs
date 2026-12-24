@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SiteShell from "@/components/site/SiteShell";
+import { ActionLink, Chip, SectionLabel } from "@/components/site/MacUI";
 import {
   activeEducations,
   activeExperiences,
@@ -18,135 +18,131 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function ExperiencePage() {
   return (
-    <SiteShell>
-      <header className="max-w-3xl">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#64D2FF]">
-          Experience
-        </p>
-        <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl">
-          Work experience &amp; education.
-        </h1>
-        <p className="mt-5 text-[17px] leading-8 text-white/65">
-          Building full-stack products, automation pipelines, and AI-powered
-          workflows in production, on top of a Computer Science foundation.
-        </p>
-      </header>
+    <SiteShell appId="experience" title="Work Experience">
+      <div className="p-4 sm:p-6 md:p-7">
+        <header className="max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
+            Experience
+          </p>
+          <h1 className="mt-1 text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[34px]">
+            Work experience &amp; education.
+          </h1>
+          <p className="mt-3 text-[14px] leading-6 text-white/60">
+            Building full-stack products, automation pipelines, and AI-powered
+            workflows in production, on top of a Computer Science foundation.
+          </p>
+        </header>
 
-      <section aria-label="Work experience" className="mt-12 space-y-5">
-        {activeExperiences.map((experience) => {
-          const points = splitDescription(experience.description);
-          const dateRange = formatDateRange(
-            experience.startDate,
-            experience.endDate,
-            experience.isCurrentJob
-          );
+        <section aria-label="Work experience" className="mt-6">
+          <SectionLabel>Work experience</SectionLabel>
+          <div className="space-y-3">
+            {activeExperiences.map((experience) => {
+              const points = splitDescription(experience.description);
+              const dateRange = formatDateRange(
+                experience.startDate,
+                experience.endDate,
+                experience.isCurrentJob
+              );
 
-          return (
-            <article
-              key={experience.id}
-              className="rounded-3xl border border-white/[0.08] bg-white/[0.035] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.16)] sm:p-8"
-            >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                    {experience.position}
-                  </h2>
-                  <p className="mt-1.5 text-[16px] font-medium text-[#5AC8FA]">
-                    {experience.company}
-                  </p>
-                </div>
-                <div className="shrink-0 text-sm leading-6 text-white/50 sm:text-right">
-                  <p>{dateRange}</p>
-                  <p>{experience.location}</p>
-                </div>
-              </div>
-
-              {points.length > 0 && (
-                <ul className="mt-6 space-y-3 text-[15px] leading-7 text-white/70">
-                  {points.map((point, index) => (
-                    <li key={index} className="flex gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#64D2FF]"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {experience.skills?.length > 0 && (
-                <ul
-                  aria-label={`${experience.position} skills`}
-                  className="mt-6 flex flex-wrap gap-1.5"
+              return (
+                <article
+                  key={experience.id}
+                  className="rounded-[10px] border border-white/[0.07] bg-white/[0.06] p-4 sm:p-5"
                 >
-                  {experience.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="rounded-full border border-white/[0.06] bg-white/[0.05] px-2.5 py-1 text-[12px] font-medium text-white/65"
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <h3 className="text-[16px] font-semibold leading-tight tracking-tight text-white">
+                        {experience.position}
+                      </h3>
+                      <p className="mt-1 text-[13px] font-medium text-[#0A84FF]">
+                        {experience.company}
+                      </p>
+                    </div>
+                    <div className="shrink-0 text-[12px] leading-5 text-white/45 sm:text-right">
+                      <p>{dateRange}</p>
+                      <p>{experience.location}</p>
+                    </div>
+                  </div>
+
+                  {points.length > 0 && (
+                    <ul className="mt-3 space-y-1.5 text-[13.5px] leading-6 text-white/70">
+                      {points.map((point, index) => (
+                        <li key={index} className="flex gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#64D2FF]"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {experience.skills?.length > 0 && (
+                    <ul
+                      aria-label={`${experience.position} skills`}
+                      className="mt-4 flex flex-wrap gap-1.5"
                     >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          );
-        })}
-      </section>
+                      {experience.skills.map((skill) => (
+                        <li key={skill}>
+                          <Chip className="px-2 py-0.5 text-[11.5px]">
+                            {skill}
+                          </Chip>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-      <section id="education" className="mt-20 scroll-mt-24">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#64D2FF]">
-          Education
-        </p>
-        <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Academic background
-        </h2>
-
-        <div className="mt-7 grid gap-4 md:grid-cols-2">
-          {activeEducations.map((education) => (
-            <article
-              key={education.id}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-5 sm:p-6"
-            >
-              <h3 className="text-[18px] font-semibold leading-snug tracking-tight text-white">
-                {education.institution}
-              </h3>
-              <p className="mt-1.5 text-[15px] font-medium text-[#5AC8FA]">
-                {education.degree}
-                {education.field ? ` in ${education.field}` : ""}
-              </p>
-              <p className="mt-3 text-sm text-white/50">
-                {formatDateRange(
-                  education.startDate,
-                  education.endDate,
-                  education.isCurrentlyStudying
+        <section id="education" className="mt-6 scroll-mt-4">
+          <SectionLabel>Education · Academic background</SectionLabel>
+          <div className="grid gap-3 md:grid-cols-2">
+            {activeEducations.map((education) => (
+              <article
+                key={education.id}
+                className="rounded-[10px] border border-white/[0.07] bg-white/[0.06] p-4"
+              >
+                <h3 className="text-[14.5px] font-semibold leading-snug tracking-tight text-white">
+                  {education.institution}
+                </h3>
+                <p className="mt-1 text-[13px] font-medium text-[#0A84FF]">
+                  {education.degree}
+                  {education.field ? ` in ${education.field}` : ""}
+                </p>
+                <p className="mt-2 text-[12px] text-white/45">
+                  {formatDateRange(
+                    education.startDate,
+                    education.endDate,
+                    education.isCurrentlyStudying
+                  )}
+                  {education.location ? ` · ${education.location}` : ""}
+                </p>
+                {education.gpa && (
+                  <p className="mt-2 text-[12.5px] text-white/60">
+                    GPA / Score:{" "}
+                    <span className="text-white/85">{education.gpa}</span>
+                  </p>
                 )}
-                {education.location ? ` · ${education.location}` : ""}
-              </p>
-              {education.gpa && (
-                <p className="mt-2 text-sm text-white/65">
-                  GPA / Score: <span className="text-white/85">{education.gpa}</span>
-                </p>
-              )}
-              {education.description && (
-                <p className="mt-3 text-[15px] leading-7 text-white/60">
-                  {education.description}
-                </p>
-              )}
-            </article>
-          ))}
-        </div>
+                {education.description && (
+                  <p className="mt-2 text-[13px] leading-6 text-white/60">
+                    {education.description}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
 
-        <div className="mt-8">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#64D2FF] transition-colors hover:text-white"
-          >
-            See the projects I&apos;ve built <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
+          <div className="mt-5 px-1">
+            <ActionLink href="/projects">
+              See the projects I&apos;ve built <span aria-hidden="true">→</span>
+            </ActionLink>
+          </div>
+        </section>
+      </div>
     </SiteShell>
   );
 }
